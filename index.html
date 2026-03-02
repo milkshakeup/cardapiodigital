@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milkshake Up – Cardápio Digital</title>
+<meta name="description" content="Cardápio digital da Milkshake Up. Sorvetes, milkshakes, açaí e muito mais em Itaquaquecetuba-SP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:#fff;color:#222;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* Animated UP background */
+@keyframes float1{0%,100%{transform:translate(0,0) rotate(-15deg)}50%{transform:translate(20px,-30px) rotate(-10deg)}}
+@keyframes float2{0%,100%{transform:translate(0,0) rotate(10deg)}50%{transform:translate(-15px,20px) rotate(15deg)}}
+@keyframes float3{0%,100%{transform:translate(0,0) rotate(5deg)}50%{transform:translate(25px,15px) rotate(-5deg)}}
+@keyframes float4{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(-20px,-20px) rotate(8deg)}}
+.up-bg{position:fixed;font-family:'Poppins',sans-serif;font-weight:900;font-size:12rem;pointer-events:none;z-index:0;user-select:none;line-height:1}
+.up-bg.u1{top:5%;left:5%;color:rgba(255,79,163,.06);animation:float1 12s ease-in-out infinite}
+.up-bg.u2{top:40%;right:5%;color:rgba(255,196,0,.06);animation:float2 15s ease-in-out infinite}
+.up-bg.u3{bottom:10%;left:30%;color:rgba(255,79,163,.05);animation:float3 18s ease-in-out infinite}
+.up-bg.u4{top:60%;left:10%;color:rgba(255,196,0,.05);animation:float4 14s ease-in-out infinite}
+
+.container{max-width:1100px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
+
+/* Header */
+header{background:#fff;border-bottom:1px solid #e5e5e5;position:sticky;top:0;z-index:30}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.header-inner img{height:80px;width:auto}
+@media(min-width:768px){.header-inner img{height:110px}}
+.status{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.status .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.status .dot.open{background:#22c55e}
+.status .dot.closed{background:#ef4444}
+.status .hours{color:#888;font-weight:500}
+.header-desc{font-size:12px;color:#888;margin-top:6px;max-width:500px;line-height:1.5;padding-bottom:8px}
+
+/* Category nav */
+.cat-nav{position:sticky;top:92px;z-index:20;background:#fff;border-bottom:1px solid #e5e5e5}
+@media(min-width:768px){.cat-nav{top:118px}}
+.cat-nav-inner{display:flex;gap:8px;padding:10px 0;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}
+.cat-nav-inner::-webkit-scrollbar{display:none}
+.cat-pill{padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;border:none;background:#f5f5f5;color:#888;transition:all .2s}
+.cat-pill:hover{background:#ffe0ef;color:#ff4fa3}
+.cat-pill.active{background:#ff4fa3;color:#fff}
+
+/* Sections */
+.cat-section{padding-top:24px;padding-bottom:8px;scroll-margin-top:160px}
+.cat-section h2{font-size:18px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.products-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:580px){.products-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.products-grid{grid-template-columns:1fr 1fr 1fr}}
+
+/* Product card */
+.product-card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.product-card img{width:100%;height:160px;object-fit:cover}
+.product-card .info{padding:12px 16px 0}
+.product-card .info h3{font-size:14px;font-weight:600}
+.product-card .info .price{color:#ff4fa3;font-weight:700;font-size:16px;margin-top:2px}
+.product-card .controls{padding:8px 16px}
+.product-card .controls label{display:block;font-size:11px;font-weight:500;color:#888;margin-bottom:4px}
+.product-card select{width:100%;border:1px solid #e5e5e5;border-radius:8px;padding:8px 10px;font-size:13px;font-family:'Poppins',sans-serif;background:#fff;color:#222;outline:none}
+.product-card select:focus{border-color:#ff4fa3;box-shadow:0 0 0 2px rgba(255,79,163,.15)}
+.variant-btns{display:flex;gap:6px;flex-wrap:wrap}
+.variant-btn{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:500;border:1px solid #e5e5e5;background:#fff;color:#888;cursor:pointer;font-family:'Poppins',sans-serif;transition:all .2s}
+.variant-btn:hover{border-color:#ff4fa3}
+.variant-btn.active{border-color:#ff4fa3;background:#ffe0ef;color:#ff4fa3}
+.comp-btns{display:flex;gap:6px;flex-wrap:wrap}
+.comp-btn{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:500;border:1px solid #e5e5e5;background:#fff;color:#888;cursor:pointer;font-family:'Poppins',sans-serif;transition:all .2s}
+.comp-btn:hover{border-color:#ff4fa3}
+.comp-btn.active{border-color:#ff4fa3;background:#ffe0ef;color:#ff4fa3}
+.add-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px;border-radius:10px;background:#ff4fa3;color:#fff;font-weight:600;font-size:13px;border:none;cursor:pointer;font-family:'Poppins',sans-serif;margin:8px 0 12px;transition:opacity .2s}
+.add-btn:hover{opacity:.9}
+.add-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Cart FAB */
+.cart-fab{position:fixed;bottom:24px;right:24px;z-index:30;display:flex;align-items:center;gap:8px;background:#ff4fa3;color:#fff;padding:14px 20px;border-radius:999px;border:none;font-weight:700;font-size:14px;cursor:pointer;font-family:'Poppins',sans-serif;box-shadow:0 4px 16px rgba(255,79,163,.35);transition:opacity .2s}
+.cart-fab:hover{opacity:.9}
+.cart-fab.hidden{display:none}
+
+/* Cart drawer */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;display:none}
+.cart-overlay.open{display:block}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:400px;background:#fff;z-index:50;box-shadow:-4px 0 20px rgba(0,0,0,.15);transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column}
+.cart-drawer.open{transform:translateX(0)}
+.cart-header{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid #e5e5e5}
+.cart-header h2{font-size:18px;font-weight:700}
+.cart-close{background:none;border:none;font-size:24px;cursor:pointer;color:#888;padding:4px}
+.cart-close:hover{color:#222}
+.cart-items{flex:1;overflow-y:auto;padding:16px}
+.cart-empty{text-align:center;color:#888;padding:48px 0}
+.cart-item{background:#f5f5f5;border-radius:10px;padding:12px;margin-bottom:10px}
+.cart-item-top{display:flex;justify-content:space-between;align-items:flex-start}
+.cart-item-top h4{font-size:13px;font-weight:600}
+.cart-item-top .item-price{font-size:13px;font-weight:700;color:#ff4fa3}
+.cart-item-detail{font-size:11px;color:#888}
+.cart-item-qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty-btn{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid #e5e5e5;background:#fff;cursor:pointer;font-size:14px;color:#888;font-family:'Poppins',sans-serif}
+.qty-btn:hover{color:#222}
+.qty-num{font-size:13px;font-weight:600;width:24px;text-align:center}
+.cart-footer{padding:16px;border-top:1px solid #e5e5e5}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cart-total span:first-child{font-weight:700}
+.cart-total span:last-child{font-weight:700;font-size:18px;color:#ff4fa3}
+.cart-name-input{width:100%;border:1px solid #e5e5e5;border-radius:10px;padding:10px 14px;font-size:13px;font-family:'Poppins',sans-serif;outline:none;margin-bottom:10px}
+.cart-name-input:focus{border-color:#ff4fa3;box-shadow:0 0 0 2px rgba(255,79,163,.15)}
+.whatsapp-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:10px;background:#22c55e;color:#fff;font-weight:700;font-size:14px;border:none;cursor:pointer;font-family:'Poppins',sans-serif;transition:background .2s}
+.whatsapp-btn:hover{background:#16a34a}
+.whatsapp-btn:disabled{opacity:.4;cursor:not-allowed}
+.clear-btn{width:100%;padding:8px;background:none;border:none;color:#888;font-size:13px;cursor:pointer;font-family:'Poppins',sans-serif;margin-top:6px}
+.clear-btn:hover{color:#ef4444}
+
+/* Location */
+.location{padding:48px 0 32px}
+.location h2{text-align:center;font-size:24px;font-weight:700;margin-bottom:16px}
+.location p{text-align:center;color:#888;margin-bottom:24px;font-size:14px}
+.location .map-wrap{border-radius:12px;overflow:hidden;border:1px solid #e5e5e5;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.location iframe{width:100%;height:350px;border:0}
+
+main{padding-bottom:96px}
+</style>
+</head>
+<body>
+
+<span class="up-bg u1">UP</span>
+<span class="up-bg u2">UP</span>
+<span class="up-bg u3">UP</span>
+<span class="up-bg u4">UP</span>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <img src="images/logo.png" alt="Milkshake Up">
+      <div class="status" id="statusBox"></div>
+    </div>
+    <p class="header-desc">Somos uma rede de franquia da loja Milk Shake e Açaí, além de ter uma boa comunicação e dar um 'UP' no dia de nossos clientes.</p>
+  </div>
+</header>
+
+<nav class="cat-nav">
+  <div class="container">
+    <div class="cat-nav-inner" id="catNav"></div>
+  </div>
+</nav>
+
+<main>
+  <div class="container" id="menuContainer"></div>
+
+  <div class="container">
+    <section class="location">
+      <h2>📍 Onde estamos</h2>
+      <p>Rua Nossa Senhora da Aparecida, 218 – Vila Japão<br>Itaquaquecetuba – SP • 08599-040 • Brasil</p>
+      <div class="map-wrap">
+        <iframe title="Localização Milkshake Up" src="https://www.google.com/maps?q=Rua+Nossa+Senhora+da+Aparecida+218+Vila+Jap%C3%A3o+Itaquaquecetuba+SP+08599-040&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </div>
+</main>
+
+<button class="cart-fab hidden" id="cartFab" onclick="openCart()">
+  🛒 Carrinho (<span id="cartCount">0</span>)
+</button>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>Seu Pedido</h2>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty">Seu carrinho está vazio</p>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">R$ 0,00</span>
+    </div>
+    <input type="text" class="cart-name-input" id="customerName" placeholder="Seu nome (obrigatório)">
+    <button class="whatsapp-btn" id="whatsappBtn" onclick="sendWhatsApp()" disabled>📩 Enviar Pedido via WhatsApp</button>
+    <button class="clear-btn" onclick="clearCart()">Limpar carrinho</button>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+var categories = [
+  {
+    id:"picole-tradicional",icon:"🍦",name:"Picolé Tradicional",
+    products:[{name:"Picolé Tradicional",price:2.5,image:"images/picole-tradicional.jpg",
+      flavors:["Açaí","Cupuaçu","Chocolate","Chocolate branco","Leite condensado","Amendoim","Morango","Uva","Banana","Limão suíço","Limão","Maracujá","Mousse de maracujá","Mini saia","Coco","Coco queimado","Manga","Goiaba","Abacaxi","Abacaxi ao vinho","Pinta língua","Flocos","Milho verde"]}]
+  },
+  {
+    id:"potes-sorvete",icon:"🍨",name:"Potes de Sorvete",
+    products:[{name:"Pote 2 litros",price:35,image:"images/pote-sorvete.jpg"}]
+  },
+  {
+    id:"paletas-mexicanas",icon:"🍧",name:"Paletas Mexicanas",
+    products:[{name:"Paleta Mexicana",price:15,image:"images/paleta-mexicana.jpg",
+      flavors:["Ninho trufado","Açaí com leite condensado","Morango com leite condensado","Cheesecake com goiaba"]}]
+  },
+  {
+    id:"picoles-skimo",icon:"❄️",name:"Picolés Skimo",
+    products:[{name:"Picolé Skimo",price:8,image:"images/picole-skimo.jpg",
+      flavors:["Chocolate","Sensação"]}]
+  },
+  {
+    id:"classicos-premium",icon:"⭐",name:"Clássicos – Linha Premium",
+    products:[{name:"Clássico Premium",price:12,image:"images/classico-premium.jpg",
+      flavors:["Black","Nescolack","White","Cookie","Brigadeirão","Iogurte c amarena","Leite trufado","Petit gateau","Tablet's","Sensação","Chocotine","Pistache","Trufa","Maracujá"]}]
+  },
+  {
+    id:"especiais",icon:"⭐",name:"Especiais",
+    products:[{name:"Especial",price:8,image:"images/especiais.jpg",
+      flavors:["Grego","Grego com morango","Napolitano"]}]
+  },
+  {
+    id:"casquinha",icon:"🍦",name:"Casquinha",
+    products:[
+      {name:"Casquinha Tradicional",price:3.5,image:"images/casquinha.jpg",flavors:["Baunilha","Chocolate","Mista"]},
+      {name:"Casquinha Especial",price:5,image:"images/casquinha.jpg",flavors:["Festa","Ovomaltine","Caramelo salgado"]},
+      {name:"Casquinha Recheada",price:6,image:"images/casquinha.jpg",flavors:["Chocoball","Coco ralado","Granulado","Amendoim torrado","Ovomaltine"]}
+    ]
+  },
+  {
+    id:"cascao",icon:"🍦",name:"Cascão",
+    products:[{name:"Cascão",price:6,image:"images/cascao.jpg",
+      flavors:["Chocolate","Morango","Ovomaltine","Caramelo","Caramelo salgado","Brigadeiro","Confetti","Chocoball"]}]
+  },
+  {
+    id:"up-max",icon:"🍫",name:"Up Max",
+    products:[{name:"Up Max",price:12.5,image:"images/up-max.jpg",
+      flavors:["Bis","Suflair","Prestígio","Kit Kat","Twist","MM's","Oreo","Ovomaltine","Caramelo salgado"]}]
+  },
+  {
+    id:"sundae",icon:"🍨",name:"Sundae",
+    products:[
+      {name:"Sundae",price:7.5,image:"images/sundae.jpg",flavors:["Chocolate","Morango","Ovomaltine","Menta","Festa","Caramelo","Caramelo salgado","Ninho","Brigadeiro","Confetti","Chocoball","Oreo"]},
+      {name:"Sundae de Frutas",price:7.5,image:"images/sundae.jpg",flavors:["Abacaxi","Maracujá","Morango","Banana","Abacaxi ao vinho","Frutas vermelhas"]}
+    ]
+  },
+  {
+    id:"milkshake-tradicional",icon:"🥤",name:"Milk Shake Tradicional",
+    products:[{name:"Milk Shake Tradicional",image:"images/milkshake-tradicional.jpg",
+      flavors:["Chocolate","Brigadeiro","Ovomaltine","Paçoca","Beijinho","Sensação","Oreo","Menta","Chocomenta","Confetti","Morango","Maracujá","Limão","Abacaxi","Banana","Abacaxi ao vinho","Céu azul","Milho"],
+      variants:[{label:"300ml",price:12.99},{label:"400ml",price:14},{label:"500ml",price:15}]}]
+  },
+  {
+    id:"milkshake-especial",icon:"🥤",name:"Milk Shake Sabor Especial",
+    products:[{name:"Milk Shake Especial",image:"images/milkshake-especial.jpg",
+      flavors:["Ovoninho","Leite ninho","Paçoquita","Nutella","Pistache","Frutas vermelhas","Caramelo salgado","Kit Kat","Farinha Lacta","Farinha Lacta com banana","Café com ovomaltine","Café com leite ninho","Leite ninho com paçoca","Nutella com menta","Leite ninho com morango","Nutella com morango","Leite ninho com frutas vermelhas"],
+      variants:[{label:"300ml",price:14},{label:"400ml",price:16},{label:"500ml",price:18}]}]
+  },
+  {
+    id:"acai-tradicional",icon:"🥣",name:"Açaí Tradicional com Cupuaçu",
+    products:[{name:"Açaí Tradicional com Cupuaçu",image:"images/acai-tradicional.jpg",
+      variants:[{label:"300ml",price:12},{label:"400ml",price:14},{label:"500ml",price:16},{label:"700ml",price:20}],
+      complements:[{name:"Nutella na borda do copo",price:2},{name:"Paçoca",price:2},{name:"Amendoim",price:2},{name:"Leite em pó",price:2},{name:"Leite condensado",price:2},{name:"Banana",price:2},{name:"Granola",price:2}]}]
+  },
+  {
+    id:"acai-trufado",icon:"🥣",name:"Açaí Trufado",
+    products:[{name:"Açaí Trufado",image:"images/acai-trufado.jpg",
+      flavors:["Com morango","Com maracujá","Com ninho"],
+      variants:[{label:"300ml",price:16},{label:"400ml",price:18},{label:"500ml",price:20},{label:"700ml",price:22}],
+      complements:[{name:"Paçoca",price:2},{name:"Amendoim",price:2},{name:"Leite em pó",price:2},{name:"Leite condensado",price:2},{name:"Banana",price:2},{name:"Granola",price:2}]}]
+  }
+];
+
+// ===== CART STATE =====
+var cart = [];
+
+function fmt(v){return "R$ "+v.toFixed(2).replace(".",",")}
+
+// ===== STATUS =====
+function updateStatus(){
+  var h=new Date().getHours();
+  var box=document.getElementById("statusBox");
+  if(h>=11&&h<20){
+    box.innerHTML='<span class="dot open"></span> Aberto <span class="hours">• 11:00 – 20:00</span>';
+  }else{
+    box.innerHTML='<span class="dot closed"></span> Fechado';
+  }
+}
+updateStatus();
+setInterval(updateStatus,60000);
+
+// ===== RENDER MENU =====
+function renderMenu(){
+  var nav=document.getElementById("catNav");
+  var menu=document.getElementById("menuContainer");
+  nav.innerHTML="";
+  menu.innerHTML="";
+
+  categories.forEach(function(cat,ci){
+    // Nav pill
+    var pill=document.createElement("button");
+    pill.className="cat-pill"+(ci===0?" active":"");
+    pill.textContent=cat.icon+" "+cat.name;
+    pill.setAttribute("data-cat",cat.id);
+    pill.onclick=function(){
+      document.querySelectorAll(".cat-pill").forEach(function(p){p.classList.remove("active")});
+      pill.classList.add("active");
+      var el=document.getElementById(cat.id);
+      if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+    };
+    nav.appendChild(pill);
+
+    // Section
+    var section=document.createElement("section");
+    section.className="cat-section";
+    section.id=cat.id;
+    section.innerHTML='<h2><span>'+cat.icon+'</span> '+cat.name+'</h2>';
+    var grid=document.createElement("div");
+    grid.className="products-grid";
+
+    cat.products.forEach(function(prod,pi){
+      var uid=ci+"_"+pi;
+      var card=document.createElement("div");
+      card.className="product-card";
+
+      var hasVariants=prod.variants&&prod.variants.length>0;
+      var hasFlavors=prod.flavors&&prod.flavors.length>0;
+      var hasComps=prod.complements&&prod.complements.length>0;
+
+      var priceDisplay=hasVariants?"A partir de "+fmt(prod.variants[0].price):fmt(prod.price);
+
+      var html='<img src="'+prod.image+'" alt="'+prod.name+'" loading="lazy">';
+      html+='<div class="info"><h3>'+prod.name+'</h3><p class="price">'+priceDisplay+'</p></div>';
+
+      if(hasFlavors){
+        html+='<div class="controls"><label>Sabor</label><select id="flavor_'+uid+'" onchange="updateCardPrice(\''+uid+'\')"><option value="">Selecione o sabor</option>';
+        prod.flavors.forEach(function(f){html+='<option value="'+f+'">'+f+'</option>'});
+        html+='</select></div>';
+      }
+
+      if(hasVariants){
+        html+='<div class="controls"><label>Tamanho</label><div class="variant-btns" id="variants_'+uid+'">';
+        prod.variants.forEach(function(v,vi){
+          html+='<button class="variant-btn'+(vi===0?" active":"")+'" data-label="'+v.label+'" data-price="'+v.price+'" onclick="selectVariant(\''+uid+'\',this)">'+v.label+' – '+fmt(v.price)+'</button>';
+        });
+        html+='</div></div>';
+      }
+
+      if(hasComps){
+        html+='<div class="controls"><label>Complementos (+R$ 2,00 cada)</label><div class="comp-btns" id="comps_'+uid+'">';
+        prod.complements.forEach(function(c){
+          html+='<button class="comp-btn" data-name="'+c.name+'" onclick="toggleComp(this)">'+c.name+'</button>';
+        });
+        html+='</div></div>';
+      }
+
+      html+='<div style="padding:0 16px"><button class="add-btn" id="addBtn_'+uid+'" onclick="addToCart('+ci+','+pi+')"'+(hasFlavors?' disabled':'')+'>＋ Adicionar – <span id="addPrice_'+uid+'">'+priceDisplay+'</span></button></div>';
+
+      card.innerHTML=html;
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    menu.appendChild(section);
+  });
+}
+
+function getCardPrice(uid){
+  var parts=uid.split("_");
+  var cat=categories[parseInt(parts[0])];
+  var prod=cat.products[parseInt(parts[1])];
+  var base=prod.price||0;
+  if(prod.variants){
+    var active=document.querySelector("#variants_"+uid+" .variant-btn.active");
+    base=active?parseFloat(active.getAttribute("data-price")):prod.variants[0].price;
+  }
+  var compBtns=document.querySelectorAll("#comps_"+uid+" .comp-btn.active");
+  base+=compBtns.length*2;
+  return base;
+}
+
+function updateCardPrice(uid){
+  var parts=uid.split("_");
+  var cat=categories[parseInt(parts[0])];
+  var prod=cat.products[parseInt(parts[1])];
+  var price=getCardPrice(uid);
+  var span=document.getElementById("addPrice_"+uid);
+  if(span) span.textContent=fmt(price);
+  var btn=document.getElementById("addBtn_"+uid);
+  if(btn&&prod.flavors&&prod.flavors.length>0){
+    var sel=document.getElementById("flavor_"+uid);
+    btn.disabled=!sel||!sel.value;
+  }
+}
+
+function selectVariant(uid,el){
+  var container=el.parentElement;
+  container.querySelectorAll(".variant-btn").forEach(function(b){b.classList.remove("active")});
+  el.classList.add("active");
+  updateCardPrice(uid);
+}
+
+function toggleComp(el){
+  el.classList.toggle("active");
+  var uid=el.parentElement.id.replace("comps_","");
+  updateCardPrice(uid);
+}
+
+// ===== CART =====
+function addToCart(ci,pi){
+  var uid=ci+"_"+pi;
+  var cat=categories[ci];
+  var prod=cat.products[pi];
+  var flavor="";
+  var variant="";
+  var comps=[];
+
+  if(prod.flavors&&prod.flavors.length>0){
+    var sel=document.getElementById("flavor_"+uid);
+    flavor=sel?sel.value:"";
+    if(!flavor) return;
+  }
+  if(prod.variants){
+    var active=document.querySelector("#variants_"+uid+" .variant-btn.active");
+    variant=active?active.getAttribute("data-label"):prod.variants[0].label;
+  }
+  var compBtns=document.querySelectorAll("#comps_"+uid+" .comp-btn.active");
+  compBtns.forEach(function(b){comps.push(b.getAttribute("data-name"))});
+
+  var price=getCardPrice(uid);
+  var id=prod.name+"-"+flavor+"-"+variant+"-"+comps.join(",");
+
+  var existing=null;
+  for(var i=0;i<cart.length;i++){if(cart[i].id===id){existing=cart[i];break}}
+  if(existing){existing.quantity++}
+  else{cart.push({id:id,productName:prod.name,flavor:flavor,variant:variant,complements:comps,price:price,quantity:1})}
+
+  renderCart();
+}
+
+function removeFromCart(id){
+  for(var i=0;i<cart.length;i++){
+    if(cart[i].id===id){
+      if(cart[i].quantity>1){cart[i].quantity--}
+      else{cart.splice(i,1)}
+      break;
+    }
+  }
+  renderCart();
+}
+
+function addOneMore(id){
+  for(var i=0;i<cart.length;i++){
+    if(cart[i].id===id){cart[i].quantity++;break}
+  }
+  renderCart();
+}
+
+function clearCart(){
+  cart=[];
+  renderCart();
+}
+
+function renderCart(){
+  var totalItems=0,totalPrice=0;
+  cart.forEach(function(item){totalItems+=item.quantity;totalPrice+=item.price*item.quantity});
+
+  // FAB
+  var fab=document.getElementById("cartFab");
+  document.getElementById("cartCount").textContent=totalItems;
+  fab.classList.toggle("hidden",totalItems===0);
+
+  // Cart items
+  var container=document.getElementById("cartItems");
+  var footer=document.getElementById("cartFooter");
+
+  if(cart.length===0){
+    container.innerHTML='<p class="cart-empty">Seu carrinho está vazio</p>';
+    footer.style.display="none";
+    return;
+  }
+
+  footer.style.display="block";
+  document.getElementById("cartTotal").textContent=fmt(totalPrice);
+
+  var html="";
+  cart.forEach(function(item){
+    html+='<div class="cart-item"><div class="cart-item-top"><div><h4>'+item.productName+'</h4>';
+    if(item.flavor) html+='<p class="cart-item-detail">'+item.flavor+'</p>';
+    if(item.variant) html+='<p class="cart-item-detail">'+item.variant+'</p>';
+    if(item.complements&&item.complements.length>0) html+='<p class="cart-item-detail">+ '+item.complements.join(", ")+'</p>';
+    html+='</div><span class="item-price">'+fmt(item.price*item.quantity)+'</span></div>';
+    html+='<div class="cart-item-qty">';
+    html+='<button class="qty-btn" onclick="removeFromCart(\''+item.id.replace(/'/g,"\\'")+'\')">'+(item.quantity===1?"🗑":"−")+'</button>';
+    html+='<span class="qty-num">'+item.quantity+'</span>';
+    html+='<button class="qty-btn" onclick="addOneMore(\''+item.id.replace(/'/g,"\\'") +'\')">+</button>';
+    html+='</div></div>';
+  });
+  container.innerHTML=html;
+}
+
+function openCart(){
+  document.getElementById("cartOverlay").classList.add("open");
+  document.getElementById("cartDrawer").classList.add("open");
+}
+function closeCart(){
+  document.getElementById("cartOverlay").classList.remove("open");
+  document.getElementById("cartDrawer").classList.remove("open");
+}
+
+// Name input → enable WhatsApp btn
+document.getElementById("customerName").addEventListener("input",function(){
+  document.getElementById("whatsappBtn").disabled=!this.value.trim();
+});
+
+function sendWhatsApp(){
+  var name=document.getElementById("customerName").value.trim();
+  if(!name) return;
+
+  var msg="Olá, desejo comprar os seguintes produtos na Milkshake Up:\n\n";
+  cart.forEach(function(item){
+    var line=item.productName;
+    if(item.flavor) line+=" – "+item.flavor;
+    if(item.variant) line+=" ("+item.variant+")";
+    if(item.quantity>1) line+=" x"+item.quantity;
+    msg+=line+"\n";
+    if(item.complements&&item.complements.length>0){
+      msg+="  Complementos: "+item.complements.join(", ")+"\n";
+    }
+  });
+  msg+="\nNome: "+name+"\n\nPodemos prosseguir com meu pedido?";
+
+  var phone="5511978948933";
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
+}
+
+// Scroll spy for active category
+window.addEventListener("scroll",function(){
+  var current=categories[0].id;
+  categories.forEach(function(cat){
+    var el=document.getElementById(cat.id);
+    if(el&&el.getBoundingClientRect().top<=160) current=cat.id;
+  });
+  document.querySelectorAll(".cat-pill").forEach(function(p){
+    p.classList.toggle("active",p.getAttribute("data-cat")===current);
+  });
+},{passive:true});
+
+// Init
+renderMenu();
+</script>
+</body>
+</html>
